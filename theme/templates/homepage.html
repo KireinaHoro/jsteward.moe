@@ -1,5 +1,6 @@
 {% extends "base-clean.html" %}
 {% block title %}{{ page.title }} - {{ SITENAME }}{% endblock %}
+{% block body_class %}homepage{% endblock %}
 {% block license %}All Rights Reserved{% endblock license %}
 {% block content %}
 <section id="content" class="body span10">
@@ -7,5 +8,14 @@
 </section>
 {% endblock %}
 {% block profile %}
-<img src="/images/profile.avif" style="margin-top: 0.8em;" />
+<div id="homepage-profile-lightbox" class="homepage-profile-lightbox">
+    <a class="homepage-profile-link lightbox-img"
+       href="/images/profile.avif"
+       data-pswp-src="/images/profile.avif"
+       data-pswp-width="1600"
+       data-pswp-height="2400"
+       aria-label="Open portrait">
+        <img class="homepage-profile-img" src="/images/profile.avif" width="1600" height="2400" alt="" decoding="async" />
+    </a>
+</div>
 {% endblock %}

@@ -269,6 +269,16 @@ img:not(.grid-item img, .side-img) {
     display: block;
 }
 
+.homepage-profile-link {
+    display: block;
+    pointer-events: none;
+    cursor: default;
+}
+
+.homepage-profile-img {
+    margin-top: 0.8em;
+}
+
 .side-img {
     float: right;
     width: 50%;
@@ -363,6 +373,35 @@ img:not(.grid-item img, .side-img) {
         width: 95%;
         margin: 0.5em auto;
         display: block;
+    }
+
+}
+
+@media(max-width: 768px){
+    .homepage.homepage-compact .content > .row-fluid > .span3 {
+        float: left;
+        width: 50%;
+        margin-left: 0;
+        padding-right: 14px;
+        box-sizing: border-box;
+    }
+
+    .homepage.homepage-compact .content > .row-fluid > .span9 {
+        float: none;
+        width: auto;
+        margin-left: 0;
+    }
+
+    .homepage.homepage-compact .homepage-profile-link {
+        pointer-events: auto;
+        cursor: zoom-in;
+    }
+
+    .homepage.homepage-compact .homepage-profile-img {
+        width: 100%;
+        height: auto;
+        margin-top: 0.4em;
+        margin-bottom: 0.5em;
     }
 }
 

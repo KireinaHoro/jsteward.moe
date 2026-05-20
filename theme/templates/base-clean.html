@@ -22,9 +22,52 @@
         document.documentElement.className += ' js';
         window.__photoSwipeReady = false;
         window.__pendingPhotoSwipeLink = null;
+        window.__isCompactHomepage = function() {
+            return document.body && document.body.classList.contains('homepage-compact');
+        };
+        window.__updateHomepageCompact = function() {
+            if (!document.body || !document.body.classList.contains('homepage')) {
+                return false;
+            }
+
+            document.body.classList.remove('homepage-compact');
+            if (!window.matchMedia('(max-width: 768px)').matches) {
+                return false;
+            }
+
+            const firstParagraph = document.querySelector('.homepage #content p');
+            if (!firstParagraph) {
+                return false;
+            }
+
+            const firstParagraphRect = firstParagraph.getBoundingClientRect();
+            const isFirstParagraphVisible = firstParagraphRect.top >= 0
+                && firstParagraphRect.bottom <= window.innerHeight;
+            document.body.classList.toggle('homepage-compact', !isFirstParagraphVisible);
+            return !isFirstParagraphVisible;
+        };
+        window.__getPhotoSwipeContainerForLink = function(link) {
+            const gallery = link.closest('#the-gallery');
+            if (gallery) {
+                return gallery;
+            }
+            const homepageProfile = link.closest('#homepage-profile-lightbox');
+            if (homepageProfile && window.__isCompactHomepage()) {
+                return homepageProfile;
+            }
+            return null;
+        };
         document.addEventListener('click', function(event) {
             const link = event.target.closest && event.target.closest('a.lightbox-img');
-            if (link && link.closest('#the-gallery') && !window.__photoSwipeReady) {
+            if (!link) {
+                return;
+            }
+            if (link.closest('#homepage-profile-lightbox') && !window.__isCompactHomepage()) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                return;
+            }
+            if (window.__getPhotoSwipeContainerForLink(link) && !window.__photoSwipeReady) {
                 window.__pendingPhotoSwipeLink = link;
                 event.preventDefault();
             }
@@ -109,13 +152,13 @@
         <script type="module">
         import PhotoSwipeLightbox from '/theme/photoswipe/photoswipe-lightbox.esm.min.js';
 
-        const gallery = document.querySelector('#the-gallery');
-        if (gallery) {
+        const initLightbox = function(gallery, options) {
             const lightbox = new PhotoSwipeLightbox({
                 gallery: gallery,
                 children: 'a.lightbox-img',
                 showHideAnimationType: 'fade',
-                pswpModule: () => import('/theme/photoswipe/photoswipe.esm.min.js')
+                pswpModule: () => import('/theme/photoswipe/photoswipe.esm.min.js'),
+                ...(options || {})
             });
             lightbox.on('slideInit', function(event) {
                 // Keep PhotoSwipe from swapping element size at the end of zoom animations.
@@ -154,17 +197,69 @@
                 });
             });
             lightbox.init();
-            window.__photoSwipeReady = true;
+            return lightbox;
+        };
 
+        const replayPendingPhotoSwipeClick = function() {
             if (window.__pendingPhotoSwipeLink) {
                 const link = window.__pendingPhotoSwipeLink;
                 window.__pendingPhotoSwipeLink = null;
-                link.dispatchEvent(new MouseEvent('click', {
-                    bubbles: true,
-                    cancelable: true,
-                    view: window
-                }));
+                if (window.__getPhotoSwipeContainerForLink(link)) {
+                    link.dispatchEvent(new MouseEvent('click', {
+                        bubbles: true,
+                        cancelable: true,
+                        view: window
+                    }));
+                }
             }
+        };
+
+        const lightboxes = [];
+        const gallery = document.querySelector('#the-gallery');
+        if (gallery) {
+            lightboxes.push(initLightbox(gallery));
+        }
+
+        const homepageProfile = document.querySelector('#homepage-profile-lightbox');
+        let homepageProfileLightbox = null;
+        const initHomepageProfileLightbox = function() {
+            if (!homepageProfileLightbox && homepageProfile && window.__isCompactHomepage()) {
+                homepageProfileLightbox = initLightbox(homepageProfile, {
+                    initialZoomLevel: 'fit',
+                    secondaryZoomLevel: 'fit',
+                    maxZoomLevel: 1,
+                    zoom: false,
+                });
+                lightboxes.push(homepageProfileLightbox);
+                window.__photoSwipeReady = true;
+                replayPendingPhotoSwipeClick();
+            }
+        };
+
+        const refreshHomepageLayout = function() {
+            window.__updateHomepageCompact();
+            initHomepageProfileLightbox();
+        };
+        let homepageLayoutFrame = null;
+        const scheduleHomepageLayoutRefresh = function() {
+            if (homepageLayoutFrame) {
+                return;
+            }
+            homepageLayoutFrame = requestAnimationFrame(function() {
+                homepageLayoutFrame = null;
+                refreshHomepageLayout();
+            });
+        };
+
+        refreshHomepageLayout();
+        window.addEventListener('resize', scheduleHomepageLayoutRefresh);
+        if (document.fonts) {
+            document.fonts.ready.then(scheduleHomepageLayoutRefresh);
+        }
+
+        if (lightboxes.length) {
+            window.__photoSwipeReady = true;
+            replayPendingPhotoSwipeClick();
         }
         </script>
 
