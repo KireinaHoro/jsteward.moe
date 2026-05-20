@@ -236,6 +236,7 @@ local function filtered_exif_command(source, destination, image)
       { "ExposureTime", read("exif_exposure") },
       { "ISO", read("exif_iso") },
       { "DateTimeOriginal", read("exif_datetime_taken") },
+      { "ImageDescription", read("description") },
     }
 
     local args = {}
@@ -259,6 +260,7 @@ local function filtered_exif_command(source, destination, image)
     "-ISOSpeedRatings",
     "-PhotographicSensitivity",
     "-DateTimeOriginal",
+    "-ImageDescription",
   }, " ")
 
   return table.concat({

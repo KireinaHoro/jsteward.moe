@@ -131,12 +131,24 @@
                     onInit: (el, pswp) => {
                         pswp.on('change', () => {
                             const currSlideElement = pswp.currSlide.data.element;
-                            let captionHTML = '';
+                            el.replaceChildren();
                             if (currSlideElement) {
                                 const img = currSlideElement.querySelector('img');
-                                captionHTML = img.getAttribute('data-caption') || img.getAttribute('alt');
+                                const caption = img.getAttribute('data-caption') || img.getAttribute('alt');
+                                const comment = img.getAttribute('data-caption-comment');
+                                if (caption) {
+                                    el.appendChild(document.createTextNode(caption));
+                                }
+                                if (comment) {
+                                    if (caption) {
+                                        el.appendChild(document.createTextNode('\n'));
+                                    }
+                                    const commentEl = document.createElement('em');
+                                    commentEl.className = 'pswp__custom-caption-comment';
+                                    commentEl.textContent = comment;
+                                    el.appendChild(commentEl);
+                                }
                             }
-                            el.textContent = captionHTML || '';
                         });
                     }
                 });

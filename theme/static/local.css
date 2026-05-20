@@ -384,6 +384,9 @@ img:not(.grid-item img, .side-img) {
 .pswp__custom-caption:empty {
     display: none;
 }
+.pswp__custom-caption-comment {
+    font-style: italic;
+}
 .pswp__custom-caption a {
     color: #fff;
     text-decoration: underline;

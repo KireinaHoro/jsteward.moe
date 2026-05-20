@@ -37,6 +37,13 @@ def _exif_value(exif, ifd, *names):
     return None
 
 
+def _clean_text(value):
+    if not value:
+        return None
+    value = str(value).replace('\x00', '').strip()
+    return value or None
+
+
 def _capture_datetime(exif):
     value = _exif_value(exif, ExifTags.IFD.Exif, 'DateTimeOriginal')
     if not value:
@@ -45,6 +52,12 @@ def _capture_datetime(exif):
         return datetime.strptime(str(value), '%Y:%m:%d %H:%M:%S')
     except ValueError:
         return None
+
+
+def _gallery_comment(exif):
+    return _clean_text(
+        _exif_value(exif, None, 'ImageDescription')
+        or _exif_value(exif, ExifTags.IFD.Exif, 'UserComment'))
 
 
 def _gallery_alt(exif):
@@ -188,6 +201,7 @@ def get_images(inputdir, outputdir, gallery_id, limit=None):
                 width, height = img.size
                 exif = img.getexif()
                 alt = _gallery_alt(exif)
+                comment = _gallery_comment(exif)
                 captured_at = _capture_datetime(exif)
         except Exception as e:
             print(f'!!! failed to open {file}: {e}; skipping...')
@@ -229,6 +243,7 @@ def get_images(inputdir, outputdir, gallery_id, limit=None):
             'width': width,
             'height': height,
             'alt': alt,
+            'comment': comment,
             'featured': file.name.endswith('-featured.avif'),
             'captured_at': captured_at,
         })

@@ -29,6 +29,11 @@ After export it runs `exiftool` and keeps only the fields used by
 - `ISOSpeedRatings`
 - `PhotographicSensitivity`
 - `DateTimeOriginal`
+- `ImageDescription`
+
+Darktable's Metadata Editor `description` field is written as
+`ImageDescription`; when present, the gallery lightbox shows it as an italic
+third caption line.
 
 If darktable cannot find `exiftool`, the script tries common macOS, NixOS, and
 nix-darwin per-user profile paths. You can also launch darktable with `EXIFTOOL`

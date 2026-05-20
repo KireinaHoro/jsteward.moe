@@ -7,7 +7,7 @@
        data-pswp-src="{{ img.full }}"
        data-pswp-width="{{ img.width }}"
        data-pswp-height="{{ img.height }}">
-        <img src="{{ img.thumb }}" srcset="{{ img.thumb_srcset }}" sizes="{% if img.width > img.height * 6 %}100vw{% else %}(max-width: 768px) 33vw, 20vw{% endif %}" width="{{ img.thumb_width }}" height="{{ img.thumb_height }}"{% if img.alt %} data-caption="{{ img.alt|e }}"{% endif %} decoding="async" loading="lazy"{% if not priority %} fetchpriority="low"{% endif %}>
+        <img src="{{ img.thumb }}" srcset="{{ img.thumb_srcset }}" sizes="{% if img.width > img.height * 6 %}100vw{% else %}(max-width: 768px) 33vw, 20vw{% endif %}" width="{{ img.thumb_width }}" height="{{ img.thumb_height }}"{% if img.alt %} data-caption="{{ img.alt|e }}"{% endif %}{% if img.comment %} data-caption-comment="{{ img.comment|e }}"{% endif %} decoding="async" loading="lazy"{% if not priority %} fetchpriority="low"{% endif %}>
     </a>
 </div>
 {% endmacro %}
