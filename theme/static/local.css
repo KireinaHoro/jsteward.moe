@@ -192,6 +192,13 @@ code { font-family: 'IBM Plex Mono', 'monospace'; }
     box-sizing: border-box;         /* Opera/IE 8+ */
 }
 
+.gallery-page .grid .lightbox-img {
+    display: block;
+    width: 100%;
+    margin: 0;
+    line-height: 0;
+}
+
 .gallery-page .grid img {
     display: block;
     width: 100%;
@@ -262,20 +269,42 @@ ul.double-column {
     border-bottom: none;
 }
 
-/* only apply to images inside articles, not gallery grids */
-img:not(.grid-item img, .side-img) {
+/* Reading images are centered by default; lightbox wrappers mirror the same box. */
+:where(.article #the-gallery, .article-content, #content) img {
     width: 95%;
     margin: 0.5em auto;
     display: block;
 }
 
+/* PhotoSwipe links own the visible image box, so focus outlines match the image. */
+.lightbox-img {
+    line-height: 0;
+}
+
+.lightbox-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+:where(.article #the-gallery, .article-content, #content) .lightbox-img {
+    display: block;
+    width: 95%;
+    margin: 0.5em auto;
+}
+
 .homepage-profile-link {
     display: block;
+    width: 95%;
+    margin: 0.8em auto 0.5em;
     cursor: zoom-in;
 }
 
 .homepage-profile-img {
-    margin-top: 0.8em;
+    width: 100%;
+    height: auto;
+    margin: 0;
 }
 
 .side-img {
@@ -367,6 +396,11 @@ img:not(.grid-item img, .side-img) {
         padding: 2px;
     }
 
+    :where(.article #the-gallery, .article-content, #content) img,
+    :where(.article #the-gallery, .article-content, #content) .lightbox-img {
+        width: 100%;
+    }
+
     .side-img {
         float: none;
         width: 95%;
@@ -391,11 +425,15 @@ img:not(.grid-item img, .side-img) {
         margin-left: 0;
     }
 
+    .homepage.homepage-compact .homepage-profile-link {
+        width: 100%;
+        margin: 0.8em 0 0.5em;
+    }
+
     .homepage.homepage-compact .homepage-profile-img {
         width: 100%;
         height: auto;
-        margin-top: 0.4em;
-        margin-bottom: 0.5em;
+        margin: 0;
     }
 }
 

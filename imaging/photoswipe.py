@@ -42,10 +42,20 @@ class PhotoSwipeImageProcessor(Treeprocessor):
             except Exception:
                 continue
 
+            image_classes = img.get("class", "").split()
+            anchor_classes = ["lightbox-img"]
+            if "side-img" in image_classes:
+                anchor_classes.append("side-img")
+                image_classes.remove("side-img")
+                if image_classes:
+                    img.set("class", " ".join(image_classes))
+                else:
+                    img.attrib.pop("class", None)
+
             # Create anchor
             a = ET.Element("a", {
                 "href": src,
-                "class": "lightbox-img",
+                "class": " ".join(anchor_classes),
                 "data-pswp-src": src,
                 "data-pswp-width": str(width),
                 "data-pswp-height": str(height),
@@ -83,5 +93,5 @@ class PhotoSwipeImageExtension(Extension):
         md.treeprocessors.register(
             PhotoSwipeImageProcessor(md, self.inputdir, self.outputdir),
             "photoswipe_images",
-            15,
+            5,
         )
