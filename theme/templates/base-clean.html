@@ -25,12 +25,6 @@
         window.__isCompactHomepage = function() {
             return document.body && document.body.classList.contains('homepage-compact');
         };
-        window.__isPhoneFullColumnHomepage = function() {
-            return document.body
-                && document.body.classList.contains('homepage')
-                && window.matchMedia('(max-width: 768px)').matches
-                && !window.__isCompactHomepage();
-        };
         window.__updateHomepageCompact = function() {
             if (!document.body || !document.body.classList.contains('homepage')) {
                 return false;
@@ -58,7 +52,7 @@
                 return gallery;
             }
             const homepageProfile = link.closest('#homepage-profile-lightbox');
-            if (homepageProfile && !window.__isPhoneFullColumnHomepage()) {
+            if (homepageProfile) {
                 return homepageProfile;
             }
             return null;
@@ -66,11 +60,6 @@
         document.addEventListener('click', function(event) {
             const link = event.target.closest && event.target.closest('a.lightbox-img');
             if (!link) {
-                return;
-            }
-            if (link.closest('#homepage-profile-lightbox') && window.__isPhoneFullColumnHomepage()) {
-                event.preventDefault();
-                event.stopImmediatePropagation();
                 return;
             }
             if (window.__getPhotoSwipeContainerForLink(link) && !window.__photoSwipeReady) {
@@ -229,7 +218,7 @@
         const homepageProfile = document.querySelector('#homepage-profile-lightbox');
         let homepageProfileLightbox = null;
         const initHomepageProfileLightbox = function() {
-            if (!homepageProfileLightbox && homepageProfile && !window.__isPhoneFullColumnHomepage()) {
+            if (!homepageProfileLightbox && homepageProfile) {
                 homepageProfileLightbox = initLightbox(homepageProfile, {
                     initialZoomLevel: 'fit',
                     secondaryZoomLevel: 'fit',

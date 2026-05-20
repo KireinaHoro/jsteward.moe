@@ -374,11 +374,6 @@ img:not(.grid-item img, .side-img) {
         display: block;
     }
 
-    .homepage-profile-link {
-        pointer-events: none;
-        cursor: default;
-    }
-
 }
 
 @media(max-width: 768px){
@@ -394,11 +389,6 @@ img:not(.grid-item img, .side-img) {
         float: none;
         width: auto;
         margin-left: 0;
-    }
-
-    .homepage.homepage-compact .homepage-profile-link {
-        pointer-events: auto;
-        cursor: zoom-in;
     }
 
     .homepage.homepage-compact .homepage-profile-img {
