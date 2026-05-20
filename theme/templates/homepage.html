@@ -8,14 +8,23 @@
 </section>
 {% endblock %}
 {% block profile %}
+{% set profile = get_profile_image() %}
 <div id="homepage-profile-lightbox" class="homepage-profile-lightbox">
     <a class="homepage-profile-link lightbox-img"
-       href="/images/profile.avif"
-       data-pswp-src="/images/profile.avif"
-       data-pswp-width="1600"
-       data-pswp-height="2400"
+       href="{{ profile.full }}"
+       data-pswp-src="{{ profile.full }}"
+       data-pswp-width="{{ profile.width }}"
+       data-pswp-height="{{ profile.height }}"
        aria-label="Open portrait">
-        <img class="homepage-profile-img" src="/images/profile.avif" width="1600" height="2400" alt="" decoding="async" />
+        <img class="homepage-profile-img"
+             src="{{ profile.src }}"
+             srcset="{{ profile.srcset }}"
+             sizes="{{ profile.sizes }}"
+             width="{{ profile.thumb_width }}"
+             height="{{ profile.thumb_height }}"
+             alt=""
+             decoding="async"
+             fetchpriority="high" />
     </a>
 </div>
 {% endblock %}
