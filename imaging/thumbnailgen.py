@@ -68,3 +68,47 @@ def gen_thumbnail(
             resized.save(resized_output_path, format="AVIF", quality=quality)
 
     return "/" + resized_rel
+
+
+def profile_image_getter(
+    inputdir: str | Path,
+    outputdir: str | Path,
+    src: str = "/images/profile.avif",
+    widths: tuple[int, ...] = (320, 500),
+):
+    inputdir = Path(inputdir)
+    outputdir = Path(outputdir)
+
+    def get_profile_image():
+        with Image.open(inputdir / src.lstrip("/")) as img:
+            width, height = img.size
+
+        thumbs = []
+        for max_width in widths:
+            thumb_src = gen_thumbnail(
+                inputdir=inputdir,
+                outputdir=outputdir,
+                src=src,
+                max_width=max_width,
+                quality=50,
+            )
+            generated_width, _ = thumbnail_dimensions(width, height, max_width)
+            thumbs.append({
+                "src": thumb_src,
+                "width": generated_width,
+            })
+
+        thumb_width, thumb_height = thumbnail_dimensions(width, height, widths[-1])
+        return {
+            "full": src,
+            "src": thumbs[-1]["src"],
+            "srcset": ", ".join(
+                f"{thumb['src']} {thumb['width']}w" for thumb in thumbs),
+            "sizes": "(max-width: 768px) 50vw, 25vw",
+            "thumb_width": thumb_width,
+            "thumb_height": thumb_height,
+            "width": width,
+            "height": height,
+        }
+
+    return get_profile_image

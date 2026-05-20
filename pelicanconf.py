@@ -9,8 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from imaging.photoswipe import PhotoSwipeImageExtension
 from imaging.gallery import category_getter, image_getter, landing_image_getter
-from imaging.thumbnailgen import gen_thumbnail, thumbnail_dimensions
-from PIL import Image
+from imaging.thumbnailgen import profile_image_getter
 
 AUTHOR = 'Pengcheng Xu'
 SITENAME = 'Pengcheng Xu'
@@ -91,43 +90,5 @@ JINJA_GLOBALS = {
     "get_gallery_categories": category_getter(PATH),
     "get_gallery_images": image_getter(PATH, OUTPUT_PATH),
     "get_landing_gallery_images": landing_image_getter(PATH, OUTPUT_PATH),
+    "get_profile_image": profile_image_getter(PATH, OUTPUT_PATH),
 }
-
-
-def profile_image():
-    src = '/images/profile.avif'
-    widths = [320, 500]
-
-    with Image.open(Path(PATH) / src.lstrip('/')) as img:
-        width, height = img.size
-
-    thumbs = []
-    for max_width in widths:
-        thumb_src = gen_thumbnail(
-            inputdir=Path(PATH),
-            outputdir=Path(OUTPUT_PATH),
-            src=src,
-            max_width=max_width,
-            quality=50,
-        )
-        generated_width, _ = thumbnail_dimensions(width, height, max_width)
-        thumbs.append({
-            'src': thumb_src,
-            'width': generated_width,
-        })
-
-    thumb_width, thumb_height = thumbnail_dimensions(width, height, widths[-1])
-    return {
-        'full': src,
-        'src': thumbs[-1]['src'],
-        'srcset': ', '.join(
-            f"{thumb['src']} {thumb['width']}w" for thumb in thumbs),
-        'sizes': '(max-width: 768px) 50vw, 25vw',
-        'thumb_width': thumb_width,
-        'thumb_height': thumb_height,
-        'width': width,
-        'height': height,
-    }
-
-
-JINJA_GLOBALS["get_profile_image"] = profile_image
