@@ -271,8 +271,7 @@ img:not(.grid-item img, .side-img) {
 
 .homepage-profile-link {
     display: block;
-    pointer-events: none;
-    cursor: default;
+    cursor: zoom-in;
 }
 
 .homepage-profile-img {
@@ -373,6 +372,11 @@ img:not(.grid-item img, .side-img) {
         width: 95%;
         margin: 0.5em auto;
         display: block;
+    }
+
+    .homepage-profile-link {
+        pointer-events: none;
+        cursor: default;
     }
 
 }

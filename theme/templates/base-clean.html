@@ -25,6 +25,12 @@
         window.__isCompactHomepage = function() {
             return document.body && document.body.classList.contains('homepage-compact');
         };
+        window.__isPhoneFullColumnHomepage = function() {
+            return document.body
+                && document.body.classList.contains('homepage')
+                && window.matchMedia('(max-width: 768px)').matches
+                && !window.__isCompactHomepage();
+        };
         window.__updateHomepageCompact = function() {
             if (!document.body || !document.body.classList.contains('homepage')) {
                 return false;
@@ -52,7 +58,7 @@
                 return gallery;
             }
             const homepageProfile = link.closest('#homepage-profile-lightbox');
-            if (homepageProfile && window.__isCompactHomepage()) {
+            if (homepageProfile && !window.__isPhoneFullColumnHomepage()) {
                 return homepageProfile;
             }
             return null;
@@ -62,7 +68,7 @@
             if (!link) {
                 return;
             }
-            if (link.closest('#homepage-profile-lightbox') && !window.__isCompactHomepage()) {
+            if (link.closest('#homepage-profile-lightbox') && window.__isPhoneFullColumnHomepage()) {
                 event.preventDefault();
                 event.stopImmediatePropagation();
                 return;
@@ -223,7 +229,7 @@
         const homepageProfile = document.querySelector('#homepage-profile-lightbox');
         let homepageProfileLightbox = null;
         const initHomepageProfileLightbox = function() {
-            if (!homepageProfileLightbox && homepageProfile && window.__isCompactHomepage()) {
+            if (!homepageProfileLightbox && homepageProfile && !window.__isPhoneFullColumnHomepage()) {
                 homepageProfileLightbox = initLightbox(homepageProfile, {
                     initialZoomLevel: 'fit',
                     secondaryZoomLevel: 'fit',
