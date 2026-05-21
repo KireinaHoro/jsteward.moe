@@ -235,6 +235,22 @@
             window.__updateHomepageCompact();
             initHomepageProfileLightbox();
         };
+        let lastHomepageLayoutWidth = window.innerWidth;
+        let lastHomepageLayoutMobile = window.matchMedia('(max-width: 768px)').matches;
+        const shouldRefreshHomepageLayoutForResize = function() {
+            const width = window.innerWidth;
+            const isMobile = window.matchMedia('(max-width: 768px)').matches;
+            const widthChanged = Math.abs(width - lastHomepageLayoutWidth) > 24;
+            const breakpointChanged = isMobile !== lastHomepageLayoutMobile;
+
+            if (widthChanged || breakpointChanged) {
+                lastHomepageLayoutWidth = width;
+                lastHomepageLayoutMobile = isMobile;
+                return true;
+            }
+
+            return false;
+        };
         let homepageLayoutFrame = null;
         const scheduleHomepageLayoutRefresh = function() {
             if (homepageLayoutFrame) {
@@ -247,7 +263,11 @@
         };
 
         refreshHomepageLayout();
-        window.addEventListener('resize', scheduleHomepageLayoutRefresh);
+        window.addEventListener('resize', function() {
+            if (shouldRefreshHomepageLayoutForResize()) {
+                scheduleHomepageLayoutRefresh();
+            }
+        });
         if (document.fonts) {
             document.fonts.ready.then(scheduleHomepageLayoutRefresh);
         }
