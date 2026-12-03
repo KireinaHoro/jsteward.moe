@@ -14,7 +14,14 @@
     pkgs = import nixpkgs { inherit system; };
     cv = "${resume.packages.${system}.default}/cv.pdf";
     myPython = pkgs.python3.withPackages (ps: with ps; [
-      pelican
+      # FIXME: pelican 4.12.0 fails two WordPress importer tests, seemingly due to
+      # pandoc; drop this override once fixed in nixpkgs
+      (pelican.overridePythonAttrs (old: {
+        disabledTests = (old.disabledTests or []) ++ [
+          "test_preserve_verbatim_formatting"
+          "test_code_in_list"
+        ];
+      }))
       markdown
       pillow
     ]);
