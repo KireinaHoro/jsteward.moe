@@ -1,12 +1,12 @@
 Title: Homepage
 Template: homepage
 Date: 2017-03-07 11:40:00
-Modified: 2026-05-15T10:06+02:00
+Modified: 2026-12-10T22:42+09:00
 Status: published
 Slug: about-and-contact
 save_as: index.html
 
-I am a third-year PhD student in the [Direct Doctorate in Computer Science](https://inf.ethz.ch/doctorate/direct-doctorate-computer-science.html) program at ETH Zürich.  I am a member of the [Systems Group](https://systems.ethz.ch) with [Prof. Timothy Roscoe](https://people.inf.ethz.ch/troscoe/).
+I am a fourth-year PhD student in the [Direct Doctorate in Computer Science](https://inf.ethz.ch/doctorate/direct-doctorate-computer-science.html) program at ETH Zürich.  I am a member of the [Systems Group](https://systems.ethz.ch) with [Prof. Timothy Roscoe](https://people.inf.ethz.ch/troscoe/).
 
 My research interests span the broad area of computer systems, especially in operating systems, high-performance networking, and computer architecture.  I enjoy building highly performant and efficient systems via software and hardware approaches.  My experience in FPGA and systems programming enables me to effectively solve problems in these fields.  I am also interested in formal verification to ensure that the systems I build are actually reliable and trustworthy.
 
@@ -27,7 +27,9 @@ You can reach me via the following:
 
 ### Publications
 
-_Proxics: an efficient programming model for far memory accelerators_, Zikai Liu, Niels Pressel, Jasmin Schult, Roman Meier, **Pengcheng Xu**, Timothy Roscoe, [arXiv](https://arxiv.org/abs/2604.18120), 2026.
+_Lauberhorn: Bypassing kernel bypass for flexible, ultra-low-overhead RPC_, **Pengcheng Xu**, Sven Glinz, Jasmin Schult, Zikai Liu, Timothy Roscoe, [arXiv](https://arxiv.org/abs/2612.14617), 2026.
+
+_Proxics: an efficient multiprogramming model for far memory accelerators_, Zikai Liu, Niels Pressel, Jasmin Schult, Roman Meier, **Pengcheng Xu**, Timothy Roscoe, [arXiv](https://arxiv.org/abs/2604.18120), 2026.
 
 _Mainframe-style channel controllers for modern disaggregated memory systems_, Zikai Liu, Jasmin Schult, **Pengcheng Xu**, Timothy Roscoe, [APSys](https://dl.acm.org/doi/10.1145/3725783.3764403), 2025.
 
