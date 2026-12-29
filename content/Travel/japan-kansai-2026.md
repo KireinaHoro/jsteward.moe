@@ -1,6 +1,6 @@
 Title: Stress-testing (our asses against) the Kansai rail network
 Date: 2026-12-29T21:18:08+01:00
-Modified: 2026-12-29T21:46+01:00
+Modified: 2026-12-29T22:01+01:00
 Tags: japan, sightseeing, railway
 Slug: japan-kansai-2026
 
@@ -38,11 +38,11 @@ Cue the departure melody of the [[阪急神戸線|Hankyu Kobe Line]] at
 
 ### Arrival
 
-/invisible anchor to highlight KIX to Namba over Nankai line/
+[trip: arrival]
 
 ### R-CCS visit #1: Jens Domke & Kento Sato
 
-/invisible anchor to highlight Namba to Umeda then Hankyu Kobe Line to Sannomiya, then Port Liner/
+[trip: namba-umeda..portliner-outbound]
 
 ### ...
 
