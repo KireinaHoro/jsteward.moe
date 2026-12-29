@@ -12,3 +12,6 @@ local-test/
 result*
 *.orig
 image-export.app/
+
+# Raw trip exports can contain precise GPS tracks and timestamps.
+/content/Travel/*.zip

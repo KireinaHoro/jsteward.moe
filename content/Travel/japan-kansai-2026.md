@@ -1,19 +1,19 @@
 Title: Stress-testing (our asses against) the Kansai rail network
-Date: 2026-02-14T11:51+08:00
-Modified: 2026-02-20T21:47+08:00
+Date: 2026-12-29T21:18:08+01:00
+Modified: 2026-12-29T21:46+01:00
 Tags: japan, sightseeing, railway
 Slug: japan-kansai-2026
 
 I did most of my outings this summer as weekend hikes in CH, and my internship
 this summer in Zurich deduced way fewer vacation days on my ETH contract than I
 expected.  My response to the sobering reminder from sweet admins about my 24
-outstanding (of 25 in a year!) vacation days is to plan several trips back to
+outstanding (of 25 in a year!) vacation days, is to plan several trips back to
 back:
 
-- 08.12. 23:59 UTC+1 is the OSDI deadline
-- 09.12. - 18.12. is in Kansai, Japan (this article)
-- 18.12. - 21.12. is touch-and-go in Beijing to pick up my parents...
-- 21.12. - 06.01. is traveling around with the parents in Switzerland
+- 08.12. 23:59 UTC+1: the OSDI deadline
+- 09.12. - 18.12.: Kansai, Japan (this article)
+- 18.12. - 21.12.: touch-and-go in Beijing to pick up parents
+- 21.12. - 06.01.: traveling around with parents in Switzerland
 
 [Jiayong](https://jia-yli.github.io/) and I originally wanted this trip to be
 chill, since both of us would be fresh from paper deadlines.  The trip that
@@ -38,7 +38,11 @@ Cue the departure melody of the [[阪急神戸線|Hankyu Kobe Line]] at
 
 ### Arrival
 
+/invisible anchor to highlight KIX to Namba over Nankai line/
+
 ### R-CCS visit #1: Jens Domke & Kento Sato
+
+/invisible anchor to highlight Namba to Umeda then Hankyu Kobe Line to Sannomiya, then Port Liner/
 
 ### ...
 
