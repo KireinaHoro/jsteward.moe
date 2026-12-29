@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from japanese_ruby import JapaneseRubyExtension
 from imaging.photoswipe import PhotoSwipeImageExtension
 from imaging.gallery import category_getter, image_getter, landing_image_getter
 from imaging.thumbnailgen import profile_image_getter
@@ -69,6 +70,7 @@ MARKDOWN = {
         'attr_list',
         'md_in_html',
     ]] + [
+        JapaneseRubyExtension(),
         PhotoSwipeImageExtension(inputdir=PATH, outputdir=OUTPUT_PATH),
     ],
     'output_format': 'html5',
