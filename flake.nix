@@ -4,12 +4,16 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
+    tripmap = {
+      url = "github:KireinaHoro/tripmap";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     resume = {
       url = "github:KireinaHoro/resume";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = inputs@{ self, nixpkgs, flake-utils, resume }:
+  outputs = inputs@{ self, nixpkgs, flake-utils, resume, tripmap }:
   with flake-utils.lib; eachSystem (defaultSystems ++ ["aarch64-darwin"]) (system: let
     pkgs = import nixpkgs { inherit system; };
     cv = "${resume.packages.${system}.default}/cv.pdf";
@@ -24,6 +28,7 @@
       }))
       markdown
       pillow
+      tripmap.packages.${system}.default
     ]);
     website = pkgs.stdenvNoCC.mkDerivation {
       name = "jsteward.moe";

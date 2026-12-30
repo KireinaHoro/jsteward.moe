@@ -77,7 +77,8 @@
       "inputs": {
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs",
-        "resume": "resume"
+        "resume": "resume",
+        "tripmap": "tripmap"
       }
     },
     "systems": {
@@ -107,6 +108,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tripmap": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798618798,
+        "narHash": "sha256-fJB/9BI+wyeQUe2XhZb6f9v280iwSO1YBswJ6hPhEqk=",
+        "owner": "KireinaHoro",
+        "repo": "tripmap",
+        "rev": "c8cdbf98959da70941e57655a01ad728120550db",
+        "type": "github"
+      },
+      "original": {
+        "owner": "KireinaHoro",
+        "repo": "tripmap",
         "type": "github"
       }
     }

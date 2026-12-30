@@ -1,0 +1,23 @@
+@media (min-width: 1200px) {
+    body > .container:has(#trip-map) {
+        width: min(1360px, 96%);
+        box-sizing: border-box;
+        padding-right: 370px;
+    }
+    #trip-map { float: right; width: 338px; margin: 0 -366px 0 0; top: 20px; }
+    #trip-map .trip-canvas { height: min(49vh, 460px); }
+    #trip-map .trip-info { max-height: 25vh; }
+}
+/* The base layout reserves a profile column even when the profile is empty. */
+body > .container:has(#trip-map) > .content > .row-fluid > .span9 {
+    width: 100%;
+    margin-left: 0;
+}
+#trip-map img.leaflet-tile { margin: 0; }
+@media (max-width: 768px) {
+    .article:has(#trip-map) .row-fluid > [class*="span"] {
+        width: 100%;
+        float: none;
+        margin-left: 0;
+    }
+}

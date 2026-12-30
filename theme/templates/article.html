@@ -5,10 +5,11 @@
 {% block head %}
     {{ super() }}
     {% if article.trip %}
-        <link rel="stylesheet" href="/theme/leaflet/leaflet.css">
-        <link rel="stylesheet" href="/theme/tripmap.css">
-        <script defer src="/theme/leaflet/leaflet.js"></script>
-        <script defer src="/theme/tripmap.js"></script>
+        <link rel="stylesheet" href="/trips/assets/leaflet/leaflet.css">
+        <link rel="stylesheet" href="/trips/assets/tripmap.css">
+        <link rel="stylesheet" href="/theme/trip-layout.css">
+        <script defer src="/trips/assets/leaflet/leaflet.js"></script>
+        <script defer src="/trips/assets/tripmap.js"></script>
     {% endif %}
 {% endblock %}
 
