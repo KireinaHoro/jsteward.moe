@@ -49,3 +49,8 @@ MLIT station IDs in `tripmap-data/kansai-2026.mlit.json`. Use
 `nix build .#kansai --out-link result-kansai` to inspect the generated ZIP
 and `result-kansai/kansai-2026.report.json`. The site build requires every
 rail leg to resolve. Bus routes are outside the railway dataset.
+
+The Kansai symbol lookup lives in `tripmap-data/kansai-2026.signs.json`.
+Keep artwork and the [symbol credits](theme/static/trip-signs/credits.html)
+together. The credits page links each asset to its Wikimedia Commons file
+and records its author and licence.
