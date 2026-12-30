@@ -72,14 +72,18 @@ MARKDOWN = {
         'md_in_html',
     ]] + [
         JapaneseRubyExtension(),
-        TripExtension(OUTPUT_PATH, directory=Path(__file__).parent / "tripmap-data", credits={
-            "kansai-2026": (
-                'Station centres derived from '
-                '<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html">'
-                'MLIT N02 (2024)</a> · '
-                '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
-            ),
-        }),
+        TripExtension(
+            OUTPUT_PATH,
+            directory=os.environ.get("TRIPMAP_DATA", Path(__file__).parent / "tripmap-data"),
+            credits={
+                "kansai-2026": (
+                    'Stations and routes derived from '
+                    '<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html">'
+                    'MLIT N02 (2024)</a> · '
+                    '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
+                ),
+            },
+        ),
         PhotoSwipeImageExtension(inputdir=PATH, outputdir=OUTPUT_PATH),
     ],
     'output_format': 'html5',

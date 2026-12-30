@@ -30,6 +30,18 @@
       pillow
       tripmap.packages.${system}.default
     ]);
+    kansai = tripmap.lib.mkTrip {
+      inherit system;
+      id = "kansai-2026";
+      archive = ./tripmap-data/kansai-2026.trip.zip;
+      overrides = ./tripmap-data/kansai-2026.mlit.json;
+      strict = true;
+    };
+    tripData = pkgs.runCommand "tripmap-data" {} ''
+      mkdir "$out"
+      cp ${./tripmap-data}/* "$out/"
+      cp -f ${kansai}/*.trip.zip "$out/"
+    '';
     website = pkgs.stdenvNoCC.mkDerivation {
       name = "jsteward.moe";
       src = pkgs.lib.cleanSource ./.;
@@ -39,6 +51,7 @@
         python3 -m pelican
         cp ${cv} $out/images/
       '';
+      TRIPMAP_DATA = tripData;
       COMMIT = if self ? rev then self.rev else "dirty";
     };
   in {
@@ -57,6 +70,7 @@
       program = "${serve}/bin/serve";
     };
     devShells.default = pkgs.mkShell {
+      TRIPMAP_DATA = tripData;
       buildInputs = [
         myPython
         pkgs.getopt    # getopt for imaging/collage/image-export.sh
@@ -65,5 +79,6 @@
       ];
     };
     packages.default = website;
+    packages.kansai = kansai;
   });
 }

@@ -33,7 +33,11 @@ For local development, stage new files in each checkout, then run
 `nix run --override-input tripmap ../tripmap`. After pushing Tripmap,
 run `nix flake update tripmap` and commit the updated lock file here.
 
-The Kansai station supplement derives centres from the two endpoints of
-each selected station segment in Japan's [MLIT N02-24 Station dataset](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html)
-([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Matches use
-Japanese station name, operator and line. The archive takes precedence.
+The Kansai build resolves station centres and rail paths from Japan's
+[MLIT N02-24 railway dataset](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The tracked ZIP
+is the original export. Five interchange marker preferences are recorded as
+MLIT station IDs in `tripmap-data/kansai-2026.mlit.json`. Use
+`nix build .#kansai --out-link result-kansai` to inspect the generated ZIP
+and `result-kansai/kansai-2026.report.json`. The site build requires every
+rail leg to resolve. Bus routes are outside the railway dataset.
