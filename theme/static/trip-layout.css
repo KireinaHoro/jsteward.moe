@@ -6,12 +6,7 @@
     }
     #trip-map { --trip-gutter: 1; position: relative; top: auto; margin: 0; }
     /* Centre between the left metadata column and the 370px map gutter. */
-    #trip-map:not(.trip-docked) { left: calc(185px - 10.4%); }
-    #trip-map:not(.trip-docked) .trip-canvas {
-        height: auto;
-        aspect-ratio: 16 / 9;
-        max-height: 60vh;
-    }
+    #trip-map:not(.trip-docked) { width: calc(100% + 260px); left: calc(55px - 10.4%); }
     #trip-map.trip-docked {
         position: sticky;
         float: right;
@@ -19,7 +14,7 @@
         margin: 0 -366px 0 0;
         top: 20px;
     }
-    #trip-map.trip-docked .trip-canvas { height: min(49vh, 460px); }
+    #trip-map.trip-docked .trip-canvas { height: min(40vh, 400px); }
     #trip-map .trip-info { max-height: 25vh; }
 }
 /* The base layout reserves a profile column even when the profile is empty. */
