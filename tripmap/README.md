@@ -2,8 +2,7 @@
 
 Use this document as the export instructions for ChatGPT. Produce one
 `<trip-id>.trip.zip` for a public blog repository. Treat every byte as public,
-including filenames and ZIP metadata. This is a proposed interchange format.
-The Pelican renderer and Markdown directives are planned.
+including filenames and ZIP metadata. The Markdown extension loads this format at build time.
 
 ## Publication boundary
 
@@ -131,7 +130,7 @@ reference, and compare journey order against the source. In chat, list the
 journey IDs by day, unresolved routes, privacy omissions and any uncertain
 dates. Keep the report outside the ZIP.
 
-## Planned article syntax
+## Article syntax
 
 Set `Trip: kansai-2026` to select `tripmap/data/kansai-2026.trip.zip`.
 Place each directive on a line of its own between blank lines.
@@ -158,3 +157,21 @@ endpoints and all intervening legs in timeline order. Use journey or leg
 IDs as endpoints. Unknown IDs and reversed ranges are build errors.
 A known selection without geometry should show its itinerary and leave
 the map at overview. No separate scene file is needed.
+
+The map loads Leaflet 1.9.4 from the theme and requests basemap tiles from
+OpenStreetMap in the reader's browser. The build runs offline. Use the map
+picker to inspect a day or journey independently of the prose. Scrolling
+across the next anchor resumes section tracking. A stop with a point can
+appear on its own even if the route shape is missing.
+
+Run `python -m unittest tripmap.test_tripmap` from the repository root to
+check archive loading and the draft's selections.
+
+### Station supplements
+
+An optional `data/<trip-id>.stops.json` maps existing stop IDs to longitude
+and latitude pairs. Only missing archive coordinates are filled. The Kansai
+supplement uses midpoints between station line endpoints from Japan's
+[MLIT National Land Numerical Information railway dataset, 2024](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html)
+(N02-24 Station), matched by name, operator and line. These points determine
+the viewport and markers, without implying any track alignment.

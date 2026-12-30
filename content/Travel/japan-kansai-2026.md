@@ -1,8 +1,9 @@
 Title: Stress-testing (our asses against) the Kansai rail network
 Date: 2026-12-29T21:18:08+01:00
-Modified: 2026-12-29T22:01+01:00
+Modified: 2026-12-30T09:07+01:00
 Tags: japan, sightseeing, railway
 Slug: japan-kansai-2026
+Trip: kansai-2026
 
 I did most of my outings this summer as weekend hikes in CH, and my internship
 this summer in Zurich deduced way fewer vacation days on my ETH contract than I
@@ -20,10 +21,7 @@ chill, since both of us would be fresh from paper deadlines.  The trip that
 this ended up with, as you will soon see, turned out to be a serious test on
 the Kansai railway network, our legs, our asses, and our suitcases.
 
-/overview map here/
-/map should stay visible in the right gutter as we scroll down, each
-article section should be able to highlight/zoom in to the corresponding
-segment/
+[trip-map]
 
 Cue the departure melody of the [[阪急神戸線|Hankyu Kobe Line]] at
 [[大阪梅田|Osaka Umeda]] and hold on tight as we dive in!

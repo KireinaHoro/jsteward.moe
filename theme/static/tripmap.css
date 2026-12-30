@@ -1,0 +1,46 @@
+#trip-map {
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+    margin: 1em 0;
+    background: white;
+    border: 1px solid #ccd6db;
+    border-radius: 6px;
+    box-shadow: 0 3px 12px #20354816;
+    font: 14px/1.4 'IBM Plex Sans', sans-serif;
+    color: #243e50;
+}
+#trip-map summary { cursor: pointer; padding: 8px 12px; font-weight: bold; }
+#trip-map select { width: calc(100% - 20px); margin: 0 10px 8px; }
+#trip-map .trip-canvas { height: min(25vh, 260px); background: #e8eff1; }
+#trip-map .trip-info { max-height: 13vh; overflow: auto; padding: 8px 12px; }
+#trip-map .trip-info div + div { margin-top: 5px; }
+#trip-map small { color: #526976; font-size: 12px; }
+#trip-map .leaflet-container img { max-width: none; }
+@media (min-width: 1200px) {
+    body > .container:has(#trip-map) {
+        width: min(1360px, 96%);
+        box-sizing: border-box;
+        padding-right: 370px;
+    }
+    #trip-map { float: right; width: 338px; margin: 0 -366px 0 0; top: 20px; }
+    #trip-map .trip-canvas { height: min(49vh, 460px); }
+    #trip-map .trip-info { max-height: 25vh; }
+}
+/* The base layout reserves a profile column even when the profile is empty. */
+body > .container:has(#trip-map) > .content > .row-fluid > .span9 {
+    width: 100%;
+    margin-left: 0;
+}
+#trip-map img.leaflet-tile { margin: 0; }
+@media (max-width: 768px) {
+    .article:has(#trip-map) .row-fluid > [class*="span"] {
+        width: 100%;
+        float: none;
+        margin-left: 0;
+    }
+}
+/* Quiet the basemap without fading the itinerary, controls or attribution. */
+#trip-map .leaflet-tile-pane {
+    filter: grayscale(95%) contrast(72%) brightness(115%);
+}

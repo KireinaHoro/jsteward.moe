@@ -2,6 +2,16 @@
 
 {% block title %}{{ article.title|striptags }} - {{ SITENAME }}{% endblock %}
 
+{% block head %}
+    {{ super() }}
+    {% if article.trip %}
+        <link rel="stylesheet" href="/theme/leaflet/leaflet.css">
+        <link rel="stylesheet" href="/theme/tripmap.css">
+        <script defer src="/theme/leaflet/leaflet.js"></script>
+        <script defer src="/theme/tripmap.js"></script>
+    {% endif %}
+{% endblock %}
+
 {% block content %}
 <div class='article'>
     <div class="row-fluid">
