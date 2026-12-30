@@ -7,7 +7,7 @@ from PIL import ExifTags, Image
 from pathlib import Path
 from os.path import basename
 
-from .thumbnailgen import gen_thumbnail, thumbnail_dimensions
+from .thumbnailgen import gallery_widths, gen_thumbnail, thumbnail_dimensions
 
 
 def _format_number(value):
@@ -210,8 +210,7 @@ def get_images(inputdir, outputdir, gallery_id, limit=None):
         print(f'... {file} ({width} x {height})')
 
         src = f'/images/gallery/{gallery_id}/{basename(file)}'
-        is_wide = width > height * 6
-        thumb_widths = [3200] if is_wide else [320, 500]
+        thumb_widths = gallery_widths(width, height)
         default_thumb_width = thumb_widths[-1]
         thumb_width, thumb_height = thumbnail_dimensions(
             width, height, default_thumb_width)

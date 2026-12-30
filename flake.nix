@@ -42,6 +42,12 @@
       cp ${./tripmap-data}/* "$out/"
       cp -f ${kansai}/*.trip.zip "$out/"
     '';
+    thumbnails = pkgs.runCommand "blog-avif-thumbnails" {
+      nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.pillow ])) ];
+    } ''
+      ln -s ${./content/images} images
+      python3 ${./imaging/thumbnailgen.py}
+    '';
     website = pkgs.stdenvNoCC.mkDerivation {
       name = "jsteward.moe";
       src = pkgs.lib.cleanSource ./.;
@@ -51,6 +57,7 @@
         python3 -m pelican
         cp ${cv} $out/images/
       '';
+      AVIF_CACHE = thumbnails;
       TRIPMAP_DATA = tripData;
       COMMIT = if self ? rev then self.rev else "dirty";
     };
@@ -70,6 +77,7 @@
       program = "${serve}/bin/serve";
     };
     devShells.default = pkgs.mkShell {
+      AVIF_CACHE = thumbnails;
       TRIPMAP_DATA = tripData;
       buildInputs = [
         myPython
@@ -80,5 +88,6 @@
     };
     packages.default = website;
     packages.kansai = kansai;
+    packages.thumbnails = thumbnails;
   });
 }

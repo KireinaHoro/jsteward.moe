@@ -21,6 +21,14 @@ $ python3 -m http.server --directory result --bind 127.0.0.1
 
 The deployment root is located in `result/`.
 
+## AVIF thumbnails
+
+`nix build .#thumbnails --out-link result-thumbnails` builds the image cache
+from `content/images/`, the thumbnail generator and its Python dependencies.
+The site and development shell set `AVIF_CACHE` to that output. Pelican copies
+only requested variants and generates missing ones on demand. Changes to
+prose, templates and Tripmap reuse the cache.
+
 ## Travel maps
 
 [Tripmap](https://github.com/KireinaHoro/tripmap) supplies the Markdown
