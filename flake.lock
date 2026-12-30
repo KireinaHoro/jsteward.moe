@@ -118,11 +118,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798665675,
-        "narHash": "sha256-Dx6NTMM++SYkYnHJqLeSK/tOaUsgPlI3vZQ1J0dXDhI=",
+        "lastModified": 1798666022,
+        "narHash": "sha256-GXCTJfphgqA6isOfSqj1xRiBLNKoNd4tRA928UbN0/0=",
         "owner": "KireinaHoro",
         "repo": "tripmap",
-        "rev": "e84fd538e2ec0b40cca99121f17c04ceaf37ea50",
+        "rev": "03671b4d4dbf2035ddfa1d6d3a4ab3480fedb873",
         "type": "github"
       },
       "original": {
