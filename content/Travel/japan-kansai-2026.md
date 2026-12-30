@@ -1,6 +1,6 @@
 Title: Stress-testing (our asses against) the Kansai rail network
 Date: 2026-12-29T21:18:08+01:00
-Modified: 2026-12-30T09:07+01:00
+Modified: 2026-12-30T19:18+01:00
 Tags: japan, sightseeing, railway
 Slug: japan-kansai-2026
 Trip: kansai-2026
@@ -23,14 +23,13 @@ the Kansai railway network, our legs, our asses, and our suitcases.
 
 [trip-map]
 
-Cue the departure melody of the [[阪急神戸線|Hankyu Kobe Line]] at
-[[大阪梅田|Osaka Umeda]] and hold on tight as we dive in!
-
-<iframe src="https://www.youtube-nocookie.com/embed/dUCcCxFZkMU"
+<iframe class="side-img trip-jingle" src="https://www.youtube-nocookie.com/embed/dUCcCxFZkMU"
         title="Hankyu Kobe Line departure melody at Osaka Umeda"
-        style="display: block; width: 100%; aspect-ratio: 16 / 9; border: 0"
         loading="lazy" allow="encrypted-media; picture-in-picture"
         allowfullscreen></iframe>
+
+Cue the departure melody of the [[阪急神戸線|Hankyu Kobe Line]] at
+[[大阪梅田|Osaka Umeda]] and hold on tight as we dive in!
 
 [TOC]
 

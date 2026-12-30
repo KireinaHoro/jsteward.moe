@@ -4,8 +4,22 @@
         box-sizing: border-box;
         padding-right: 370px;
     }
-    #trip-map { float: right; width: 338px; margin: 0 -366px 0 0; top: 20px; }
-    #trip-map .trip-canvas { height: min(49vh, 460px); }
+    #trip-map { --trip-gutter: 1; position: relative; top: auto; margin: 0; }
+    /* Centre between the left metadata column and the 370px map gutter. */
+    #trip-map:not(.trip-docked) { left: calc(185px - 10.4%); }
+    #trip-map:not(.trip-docked) .trip-canvas {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        max-height: 60vh;
+    }
+    #trip-map.trip-docked {
+        position: sticky;
+        float: right;
+        width: 338px;
+        margin: 0 -366px 0 0;
+        top: 20px;
+    }
+    #trip-map.trip-docked .trip-canvas { height: min(49vh, 460px); }
     #trip-map .trip-info { max-height: 25vh; }
 }
 /* The base layout reserves a profile column even when the profile is empty. */
@@ -20,4 +34,16 @@ body > .container:has(#trip-map) > .content > .row-fluid > .span9 {
         float: none;
         margin-left: 0;
     }
+}
+
+#the-gallery .trip-jingle {
+    clear: none;
+    display: block;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    max-width: 360px;
+    margin-right: 0;
+}
+@media (max-width: 768px) {
+    #the-gallery .trip-jingle { margin-inline: auto; }
 }
