@@ -77,10 +77,9 @@ MARKDOWN = {
             directory=os.environ.get("TRIPMAP_DATA", Path(__file__).parent / "tripmap-data"),
             credits={
                 "kansai-2026": (
-                    'Stations and routes derived from '
-                    '<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html">'
-                    'MLIT N02 (2024)</a> · '
-                    '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
+                    '<a href="/kansai.osm.json.gz" download>Rail graph</a> © '
+                    '<a href="https://www.openstreetmap.org/copyright">'
+                    'OpenStreetMap contributors · ODbL</a>'
                 ),
             },
         ),

@@ -41,14 +41,24 @@ For local development, stage new files in each checkout, then run
 `nix run --override-input tripmap ../tripmap`. After pushing Tripmap,
 run `nix flake update tripmap` and commit the updated lock file here.
 
-The Kansai build resolves station centres and rail paths from Japan's
-[MLIT N02-24 railway dataset](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html)
-([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The tracked ZIP
-is the original export. Five interchange marker preferences are recorded as
-MLIT station IDs in `tripmap-data/kansai-2026.mlit.json`. Use
-`nix build .#kansai --out-link result-kansai` to inspect the generated ZIP
-and `result-kansai/kansai-2026.report.json`. The site build requires every
-rail leg to resolve. Bus routes are outside the railway dataset.
+The Kansai build uses a compressed OSM rail graph and reviewed relation IDs.
+The original trip ZIP stays unchanged. Run `nix build .#kansai --out-link
+result-kansai` to inspect the generated ZIP and station and route report.
+All rail legs must resolve. Walks and bus paths remain in the source ZIP.
+
+To refresh the graph, use a [Geofabrik Kansai extract](https://download.geofabrik.de/asia/japan/kansai.html)
+and the sibling jpn-oev-basemap checkout with Python osmium 4.4.0.
+The current snapshot is dated 2026-12-29 21:22:51 UTC.
+
+```sh
+python ../jpn-oev-basemap/comparison/extract.py kansai.osm.pbf > /tmp/rail.json
+python ../jpn-oev-basemap/rail_index.py /tmp/rail.json tripmap-data/kansai-2026.osm.json > /tmp/kansai.osm.json.gz
+cp /tmp/kansai.osm.json.gz tripmap-data/
+```
+
+Review changed relation IDs, branches and through connections before committing.
+The site serves the graph under the [Open Database Licence](https://www.openstreetmap.org/copyright)
+with credit to OpenStreetMap contributors.
 
 The Kansai symbol lookup lives in `tripmap-data/kansai-2026.signs.json`.
 Keep artwork and the [symbol credits](theme/static/trip-signs/credits.html)

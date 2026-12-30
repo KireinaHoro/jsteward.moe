@@ -34,7 +34,8 @@
       inherit system;
       id = "kansai-2026";
       archive = ./tripmap-data/kansai-2026.trip.zip;
-      overrides = ./tripmap-data/kansai-2026.mlit.json;
+      index = ./tripmap-data/kansai.osm.json.gz;
+      relations = ./tripmap-data/kansai-2026.osm.json;
       strict = true;
     };
     tripData = pkgs.runCommand "tripmap-data" {} ''
@@ -55,6 +56,7 @@
       buildPhase = ''
         mkdir -p $out
         python3 -m pelican
+        cp ${./tripmap-data/kansai.osm.json.gz} $out/kansai.osm.json.gz
         cp ${cv} $out/images/
       '';
       AVIF_CACHE = thumbnails;
