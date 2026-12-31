@@ -61,6 +61,7 @@
         mkdir -p $out
         python3 -m pelican
         cp -r ${basemap.packages.${system}.default} "$out/basemap"
+        cp -r ${basemap.packages.${system}.maplibre} "$out/maplibre"
         cp ${./tripmap-data/kansai.osm.json.gz} $out/kansai.osm.json.gz
         cp ${cv} $out/images/
       '';

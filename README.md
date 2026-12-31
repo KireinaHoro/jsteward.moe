@@ -32,7 +32,7 @@ prose, templates and Tripmap reuse the cache.
 ## Travel maps
 
 [Tripmap](https://github.com/KireinaHoro/tripmap) supplies the Markdown
-extension, map UI and Leaflet. This site owns the article layout, credits
+extension and map UI. This site owns the article layout, credits
 and public archives in `tripmap-data/`. See the
 [article syntax](https://github.com/KireinaHoro/tripmap/blob/main/docs/articles.md)
 and [ChatGPT export workflow](https://github.com/KireinaHoro/tripmap/blob/main/docs/chatgpt.md).
@@ -41,9 +41,9 @@ For local development, stage new files in each checkout, then run
 `nix run --override-input tripmap ../tripmap`. After pushing Tripmap,
 run `nix flake update tripmap` and commit the updated lock file here.
 
-The site serves the [basemap renderer](https://github.com/KireinaHoro/jpn-oev-basemap)
-and its licences at `/basemap/`. The browser fetches visible Shortbread v1
-tiles from OpenStreetMap. Configure the endpoint with `data-tiles` in
+The site serves the [basemap style](https://github.com/KireinaHoro/jpn-oev-basemap)
+at `/basemap/` and MapLibre GL JS with its licence at `/maplibre/`. The browser fetches visible Shortbread v1
+tiles from OpenStreetMap. Configure the style with `data-style` in
 `theme/templates/article.html`. Follow the [OSM vector tile policy](https://operations.osmfoundation.org/policies/vector/).
 For local style work use `nix run --override-input basemap ../jpn-oev-basemap`.
 

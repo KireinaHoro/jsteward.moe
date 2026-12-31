@@ -22,7 +22,6 @@ body > .container:has(#trip-map) > .content > .row-fluid > .span9 {
     width: 100%;
     margin-left: 0;
 }
-#trip-map img.leaflet-tile { margin: 0; }
 @media (max-width: 768px) {
     .article:has(#trip-map) .row-fluid > [class*="span"] {
         width: 100%;

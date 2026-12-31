@@ -5,13 +5,11 @@
 {% block head %}
     {{ super() }}
     {% if article.trip %}
-        <link rel="stylesheet" href="/trips/assets/leaflet/leaflet.css">
+        <link rel="stylesheet" href="/maplibre/maplibre-gl.css">
         <link rel="stylesheet" href="/trips/assets/tripmap.css">
         <link rel="stylesheet" href="/theme/trip-layout.css">
-        <script defer src="/trips/assets/leaflet/leaflet.js"></script>
-        <script defer src="/basemap/renderer.js"></script>
         <script defer src="/trips/assets/tripmap.js"
-                data-tiles="https://vector.openstreetmap.org/shortbread_v1/{z}/{x}/{y}.mvt"></script>
+                data-style="/basemap/style.json"></script>
     {% endif %}
 {% endblock %}
 
