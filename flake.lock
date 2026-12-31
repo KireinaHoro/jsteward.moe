@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798752905,
-        "narHash": "sha256-PHn+Dv5sea3xpv99a7h7r1jT9v//A+e3/zuZXmWkfXg=",
+        "lastModified": 1798753175,
+        "narHash": "sha256-kliiJrhfFtH/sWD3beGnJrlEEO4NqvVPJwVyM4qGk2g=",
         "owner": "KireinaHoro",
         "repo": "jpn-oev-basemap",
-        "rev": "68d96f29a8d8e061fe1c50110c19349fce473ca0",
+        "rev": "be0c00ec082acb7b2ca65f06f3f6b16321c29d7d",
         "type": "github"
       },
       "original": {
