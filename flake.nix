@@ -8,12 +8,16 @@
       url = "github:KireinaHoro/tripmap";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    basemap = {
+      url = "github:KireinaHoro/jpn-oev-basemap";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     resume = {
       url = "github:KireinaHoro/resume";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = inputs@{ self, nixpkgs, flake-utils, resume, tripmap }:
+  outputs = inputs@{ self, nixpkgs, flake-utils, resume, tripmap, basemap }:
   with flake-utils.lib; eachSystem (defaultSystems ++ ["aarch64-darwin"]) (system: let
     pkgs = import nixpkgs { inherit system; };
     cv = "${resume.packages.${system}.default}/cv.pdf";
@@ -56,6 +60,7 @@
       buildPhase = ''
         mkdir -p $out
         python3 -m pelican
+        cp -r ${basemap.packages.${system}.default} "$out/basemap"
         cp ${./tripmap-data/kansai.osm.json.gz} $out/kansai.osm.json.gz
         cp ${cv} $out/images/
       '';

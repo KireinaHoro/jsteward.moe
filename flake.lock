@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "basemap": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798706689,
+        "narHash": "sha256-anOQZkZSfblMFkPiqcFMr6uCXtroT0WT58iblSgBEbQ=",
+        "owner": "KireinaHoro",
+        "repo": "jpn-oev-basemap",
+        "rev": "2903d86365bb875fde9be4d00946b2c43ca9c200",
+        "type": "github"
+      },
+      "original": {
+        "owner": "KireinaHoro",
+        "repo": "jpn-oev-basemap",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -75,6 +95,7 @@
     },
     "root": {
       "inputs": {
+        "basemap": "basemap",
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs",
         "resume": "resume",
@@ -118,11 +139,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798705768,
-        "narHash": "sha256-xmQSRwskwjGCksoGRrt7Yt15WzbSGOFH03eitXIfRYA=",
+        "lastModified": 1798706513,
+        "narHash": "sha256-oBapbzP6CsY59us1ZmjIBba9W6KNiUAXkbOpuBcCL50=",
         "owner": "KireinaHoro",
         "repo": "tripmap",
-        "rev": "4a9054ca7165d38118bed2295d8ddc675b640a1d",
+        "rev": "13ca68bfe8d8a15ddd9411899c2671cbb0ccb0c6",
         "type": "github"
       },
       "original": {

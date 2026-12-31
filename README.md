@@ -41,6 +41,12 @@ For local development, stage new files in each checkout, then run
 `nix run --override-input tripmap ../tripmap`. After pushing Tripmap,
 run `nix flake update tripmap` and commit the updated lock file here.
 
+The site serves the [basemap renderer](https://github.com/KireinaHoro/jpn-oev-basemap)
+and its licences at `/basemap/`. The browser fetches visible Shortbread v1
+tiles from OpenStreetMap. Configure the endpoint with `data-tiles` in
+`theme/templates/article.html`. Follow the [OSM vector tile policy](https://operations.osmfoundation.org/policies/vector/).
+For local style work use `nix run --override-input basemap ../jpn-oev-basemap`.
+
 The Kansai build uses a compressed OSM rail graph and reviewed relation IDs.
 The original trip ZIP stays unchanged. Run `nix build .#kansai --out-link
 result-kansai` to inspect the generated ZIP and station and route report.
