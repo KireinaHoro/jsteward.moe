@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798707149,
-        "narHash": "sha256-QsdVtkuIcc6aC6xWQ45s8KarXdI9xCSSKW6+zJ9v/4A=",
+        "lastModified": 1798707603,
+        "narHash": "sha256-Hqsviw+xWrgTMMN+5aIvA/xB2+cNkxPh/qlotP6r39g=",
         "owner": "KireinaHoro",
         "repo": "jpn-oev-basemap",
-        "rev": "0175a0ae62151312751ce09ade66d47f9aa8eeb5",
+        "rev": "87436de8f0bc15601c8ab7437eb67bf4a5d0d7f6",
         "type": "github"
       },
       "original": {
@@ -139,11 +139,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798707147,
-        "narHash": "sha256-s+Wjp4VS7rA8ozEDlO1nYmSbxfsggojZh4mmrctTz9Q=",
+        "lastModified": 1798707604,
+        "narHash": "sha256-zUD5hQOeO/7Jo9Xj/7Y9MxfLi/zsegtraR5n7/ZN3B8=",
         "owner": "KireinaHoro",
         "repo": "tripmap",
-        "rev": "5d8d2d64aa0f2031881b5afec05dec6b236c8938",
+        "rev": "a0478c37214fb7fb68427f6ebed0f335d02997e5",
         "type": "github"
       },
       "original": {

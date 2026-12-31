@@ -53,12 +53,11 @@ result-kansai` to inspect the generated ZIP and station and route report.
 All rail legs must resolve. Walks and bus paths remain in the source ZIP.
 
 To refresh the graph, use a [Geofabrik Kansai extract](https://download.geofabrik.de/asia/japan/kansai.html)
-and the sibling jpn-oev-basemap checkout with Python osmium 4.4.0.
+and the sibling Tripmap checkout with Python osmium 4.4.0.
 The current snapshot is dated 2026-12-29 21:22:51 UTC.
 
 ```sh
-python ../jpn-oev-basemap/comparison/extract.py kansai.osm.pbf > /tmp/rail.json
-python ../jpn-oev-basemap/rail_index.py /tmp/rail.json tripmap-data/kansai-2026.osm.json > /tmp/kansai.osm.json.gz
+python ../tripmap/tools/rail_index.py kansai.osm.pbf tripmap-data/kansai-2026.osm.json > /tmp/kansai.osm.json.gz
 cp /tmp/kansai.osm.json.gz tripmap-data/
 ```
 
