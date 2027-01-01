@@ -1,6 +1,6 @@
 Title: Stress-testing (our asses against) the Kansai rail network
 Date: 2026-12-29T21:18:08+01:00
-Modified: 2026-12-30T19:18+01:00
+Modified: 2027-01-01T01:22+01:00
 Tags: japan, sightseeing, railway
 Slug: japan-kansai-2026
 Trip: kansai-2026
@@ -17,9 +17,9 @@ back:
 - 21.12. - 06.01.: traveling around with parents in Switzerland
 
 [Jiayong](https://jia-yli.github.io/) and I originally wanted this trip to be
-chill, since both of us would be fresh from paper deadlines.  The trip that
-this ended up with, as you will soon see, turned out to be a serious test on
-the Kansai railway network, our legs, our asses, and our suitcases.
+chill, since both of us would be fresh from paper deadlines.  The trip turned
+out to be, as you will soon see, a serious test on the Kansai railway network,
+our legs, our asses, and our suitcases.
 
 [trip-map]
 
@@ -33,14 +33,14 @@ Cue the departure melody of the [[阪急神戸線|Hankyu Kobe Line]] at
 
 [TOC]
 
-### Arrival
+###
 
 [trip: arrival]
-
-### R-CCS visit #1: Jens Domke & Kento Sato
-
 [trip: namba-umeda..portliner-outbound]
 
-### ...
-
-### R-CCS visit #2: Kentaro Sano
+/instead of organizing by timeline, use themed topics:/
+/sightseeing: shrines, temples/
+/food/
+/transport: railway lines, companies, special express, system-level quirks/
+/academics/
+/local people: visit to the Umeda church/
