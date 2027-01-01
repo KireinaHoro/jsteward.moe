@@ -18,6 +18,8 @@ SITENAME = 'Pengcheng Xu'
 SITEURL = 'https://jsteward.moe'
 
 COMMIT = os.environ['COMMIT'][:7]
+TRIPMAP_VERSION = os.environ.get('TRIPMAP_VERSION', COMMIT)
+BASEMAP_VERSION = os.environ.get('BASEMAP_VERSION', COMMIT)
 
 PATH = 'content'
 OUTPUT_PATH = os.environ['out']

@@ -67,6 +67,8 @@
       '';
       AVIF_CACHE = thumbnails;
       TRIPMAP_DATA = tripData;
+      TRIPMAP_VERSION = builtins.substring 0 12 (builtins.hashString "sha256" tripmap.narHash);
+      BASEMAP_VERSION = builtins.substring 0 12 (builtins.hashString "sha256" basemap.narHash);
       COMMIT = if self ? rev then self.rev else "dirty";
     };
   in {
